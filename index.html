@@ -40,53 +40,17 @@
             position: relative;
         }
 
-        /* ===== 都市背景 ===== */
-        .city-bg {
+        /* ===== 背景图层 ===== */
+        .page-bg {
             position: fixed;
-            bottom: 0;
+            top: 0;
             left: 0;
             width: 100%;
             height: 100%;
+            background: url('bg.png') center/cover no-repeat;
+            opacity: 0.18;
+            z-index: -1;
             pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .city-layer {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-        }
-
-        .city-layer.far {
-            height: 45%;
-            opacity: 0.4;
-        }
-
-        .city-layer.mid {
-            height: 35%;
-            opacity: 0.6;
-        }
-
-        .city-layer.near {
-            height: 25%;
-            opacity: 0.8;
-        }
-
-        .building {
-            position: absolute;
-            bottom: 0;
-            background: var(--building);
-            border-radius: 4px 4px 0 0;
-        }
-
-        .building.mid { background: var(--building-light); }
-
-        .window {
-            position: absolute;
-            background: var(--window-light);
-            border-radius: 1px;
-            opacity: 0.5;
         }
 
         /* 漂浮光点 */
@@ -167,44 +131,72 @@
             100% { transform: translateX(100%) rotate(45deg); }
         }
 
-        .intro-avatar {
+        .intro-rings {
+            position: relative;
             width: 80px;
             height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center top;
-            border: 3px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-            margin-bottom: 16px;
-            opacity: 0;
-            transform: scale(0.5);
-            animation: avatarPop 0.6s ease forwards 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        @keyframes avatarPop {
-            to { opacity: 1; transform: scale(1); }
+        .intro-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: ringExpand 2s ease-out infinite;
+        }
+
+        .intro-ring:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            animation-delay: 0s;
+        }
+
+        .intro-ring:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            animation-delay: 0.4s;
+        }
+
+        .intro-ring:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            animation-delay: 0.8s;
+        }
+
+        .intro-core {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 12px rgba(255,255,255,0.8);
+            animation: corePulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes ringExpand {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        @keyframes corePulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.3); opacity: 0.5; }
         }
 
         .intro-text {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             color: white;
             font-weight: 500;
             text-shadow: 0 2px 10px rgba(0,0,0,0.2);
             opacity: 0;
             animation: fadeUp 0.8s ease forwards 0.8s;
+            margin-top: 20px;
         }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        .intro-sub {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 8px;
-            opacity: 0;
-            animation: fadeUp 0.8s ease forwards 1.2s;
         }
 
         /* ===== 导航 ===== */
@@ -661,14 +653,18 @@
     <!-- 开场动画 -->
     <div class="intro-overlay" id="introOverlay">
         <div class="intro-window">
-            <img src="photo.jpg" alt="陈子宁" class="intro-avatar">
-            <div class="intro-text">你好，我是陈子宁</div>
-            <div class="intro-sub">欢迎来到我的个人空间 ✨</div>
+            <div class="intro-rings">
+                <div class="intro-ring"></div>
+                <div class="intro-ring"></div>
+                <div class="intro-ring"></div>
+                <div class="intro-core"></div>
+            </div>
+            <div class="intro-text">欢迎探索 ✨</div>
         </div>
     </div>
 
-    <!-- 都市背景 -->
-    <div class="city-bg" id="cityBg"></div>
+    <!-- 背景图层 -->
+    <div class="page-bg"></div>
 
     <!-- 漂浮粒子 -->
     <div class="particles" id="particles"></div>
@@ -743,9 +739,10 @@
             </div>
             <div class="carousel-box reveal reveal-delay-1">
                 <div class="carousel-window" id="carouselWindow">
-                    <button class="carousel-btn carousel-btn-side carousel-btn-prev" onclick="prevSlide()">‹</button>
                     <div class="carousel-img-wrap">
+                        <button class="carousel-btn carousel-btn-side carousel-btn-prev" onclick="prevSlide()">‹</button>
                         <img src="费德勒.png" alt="网球" id="carouselImg">
+                        <button class="carousel-btn carousel-btn-side carousel-btn-next" onclick="nextSlide()">›</button>
                     </div>
                     <div class="carousel-info">
                         <span class="carousel-category" id="carouselCategory">运动</span>
@@ -771,56 +768,6 @@
     </footer>
 
     <script>
-        // ===== 生成都市背景 =====
-        function createCity() {
-            const container = document.getElementById('cityBg');
-            const layers = [
-                { class: 'far', count: 15, minW: 30, maxW: 80, minH: 20, maxH: 45, color: '#7a9fd1' },
-                { class: 'mid', count: 12, minW: 40, maxW: 100, minH: 15, maxH: 35, color: '#95b8e8' },
-                { class: 'near', count: 8, minW: 50, maxW: 120, minH: 10, maxH: 25, color: '#a8c4ec' }
-            ];
-
-            layers.forEach(layer => {
-                const div = document.createElement('div');
-                div.className = `city-layer ${layer.class}`;
-                let left = 0;
-                for (let i = 0; i < layer.count; i++) {
-                    const w = layer.minW + Math.random() * (layer.maxW - layer.minW);
-                    const h = layer.minH + Math.random() * (layer.maxH - layer.minH);
-                    const b = document.createElement('div');
-                    b.className = `building ${layer.class}`;
-                    b.style.left = left + '%';
-                    b.style.width = w + '%';
-                    b.style.height = h + '%';
-                    b.style.background = layer.color;
-
-                    // 窗户（少量静态）
-                    if (layer.class !== 'far' && Math.random() > 0.5) {
-                        const rows = Math.max(2, Math.floor(h * 1.5));
-                        const cols = Math.max(2, Math.floor(w * 1));
-                        for (let r = 1; r < rows; r += 2) {
-                            for (let c = 1; c < cols; c += 2) {
-                                if (Math.random() > 0.5) {
-                                    const win = document.createElement('div');
-                                    win.className = 'window';
-                                    win.style.left = (c / cols * 80 + 10) + '%';
-                                    win.style.top = (r / rows * 80 + 10) + '%';
-                                    win.style.width = '8%';
-                                    win.style.height = '6%';
-                                    b.appendChild(win);
-                                }
-                            }
-                        }
-                    }
-
-                    div.appendChild(b);
-                    left += w - 5 + Math.random() * 10;
-                }
-                container.appendChild(div);
-            });
-        }
-        createCity();
-
         // ===== 生成漂浮粒子 =====
         function createParticles() {
             const container = document.getElementById('particles');
