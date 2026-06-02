@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈子宁 - 个人介绍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050814;
+            --bg-card: rgba(16, 24, 64, 0.55);
+            --primary: #4fc3f7;
+            --primary-glow: rgba(79, 195, 247, 0.4);
+            --accent: #7c4dff;
+            --accent-glow: rgba(124, 77, 255, 0.4);
+            --gold: #ffb74d;
+            --text: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --border: rgba(79, 195, 247, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 星空背景 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 渐变光晕 */
+        .glow-bg {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-1 {
+            top: -200px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(79,195,247,0.15), transparent 70%);
+        }
+
+        .glow-2 {
+            bottom: -200px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(124,77,255,0.12), transparent 70%);
+        }
+
+        /* 内容容器 */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(5, 8, 20, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .music-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .music-toggle:hover {
+            background: rgba(79, 195, 247, 0.1);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .music-toggle.playing {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px var(--primary-glow); }
+            50% { box-shadow: 0 0 20px var(--primary-glow); }
+        }
+
+        /* 英雄区 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+        }
+
+        .avatar {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(var(--bg-deep), var(--bg-deep)) padding-box,
+                        linear-gradient(135deg, var(--primary), var(--accent)) border-box;
+            box-shadow: 0 0 40px rgba(79, 195, 247, 0.2), 0 0 80px rgba(124, 77, 255, 0.1);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .avatar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 60px rgba(79, 195, 247, 0.3), 0 0 100px rgba(124, 77, 255, 0.15);
+        }
+
+        .avatar-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            border: 1px dashed rgba(79, 195, 247, 0.3);
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text) 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .hero-text .tag {
+            display: inline-block;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* 通用区块 */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title .line {
+            display: inline-block;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            font-size: 1rem;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(79, 195, 247, 0.1);
+        }
+
+        /* 关于我 */
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .highlight-gold {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* 轮播区 */
+        .carousel-section {
+            padding: 100px 0;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+        }
+
+        .carousel-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 420px;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .carousel-card:hover .carousel-image img {
+            transform: scale(1.05);
+        }
+
+        .carousel-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 70%, var(--bg-card));
+        }
+
+        .carousel-content {
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .carousel-content .category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .carousel-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .carousel-content p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        /* 轮播控制 */
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .carousel-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(79, 195, 247, 0.1);
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: scale(1.1);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+            transform: scale(1.3);
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer .contact {
+            margin-top: 16px;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        /* 淡入动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .avatar-wrapper {
+                display: flex;
+                justify-content: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .carousel-card {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .carousel-image {
+                height: 240px;
+            }
+
+            .carousel-image::after {
+                background: linear-gradient(180deg, transparent 70%, var(--bg-card));
+            }
+
+            .carousel-content {
+                padding: 32px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgm" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 导航 -->
+    <nav>
+        <div class="container">
+            <div class="logo">陈子宁</div>
+            <button class="music-toggle" id="musicBtn" onclick="toggleMusic()">
+                <span>🎵</span> 播放音乐
+            </button>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="avatar-wrapper fade-in">
+                    <div class="avatar-ring"></div>
+                    <img src="photo.jpg" alt="陈子宁" class="avatar">
+                </div>
+                <div class="hero-text fade-in">
+                    <h1>陈子宁</h1>
+                    <p class="subtitle">
+                        华中科技大学 · 轮机工程专业 · 2501班<br>
+                        来自湖北武汉的18岁大一学生
+                    </p>
+                    <div>
+                        <span class="tag">⚡ ENFP</span>
+                        <span class="tag">🎾 网球</span>
+                        <span class="tag">🎮 游戏</span>
+                        <span class="tag">🎬 电影</span>
+                        <span class="tag">📚 科幻</span>
+                        <span class="tag">🏃 跑步</span>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <span>向下滚动探索更多</span>
+                <span>↓</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="about">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title"><span class="line"></span>关于我</h2>
+                <p class="section-subtitle">了解我的故事与近况</p>
+            </div>
+            <div class="card fade-in">
+                <div class="about-text">
+                    <p>
+                        我来自<span class="highlight">湖北武汉</span>，高中毕业于<span class="highlight">华科附中</span>，现在是一名华中科技大学的大一新生。我的性格比较外向，MBTI是<span class="highlight-gold">ENFP</span>（maybe），喜欢和人交流，也享受独处时看书打游戏的时光。
+                    </p>
+                    <p>
+                        目前我加入了<span class="highlight">HUSTRobocon团队</span>，正在初步接触电路和控制方面的知识。虽然还在摸索阶段，但机器人技术让我非常着迷，希望能把它发展成下一个真正的兴趣爱好，在这个领域走得更远。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 兴趣爱好轮播 -->
+    <section class="carousel-section">
+        <div class="container">
+            <div class="fade-in">
+                <h2 class="section-title"><span class="line"></span>兴趣爱好</h2>
+                <p class="section-subtitle">那些让我热爱生活的事物</p>
+            </div>
+            <div class="carousel-wrapper fade-in">
+                <div class="carousel-card" id="carouselCard">
+                    <div class="carousel-image">
+                        <img src="费德勒.png" alt="网球" id="carouselImg">
+                    </div>
+                    <div class="carousel-content">
+                        <span class="category" id="carouselCategory">运动</span>
+                        <h3 id="carouselTitle">网球</h3>
+                        <p id="carouselDesc">
+                            网球是我坚持最久的运动之一。我特别喜欢费德勒——他优雅的球风和永不言弃的体育精神一直激励着我。在球场上挥洒汗水的感觉，是生活中最纯粹的乐趣之一。
+                        </p>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" onclick="prevSlide()">‹</button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                    <button class="carousel-btn" onclick="nextSlide()">›</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>感谢你来到我的个人空间 🌟</p>
+            <p class="contact">QQ: 3070456618</p>
+        </div>
+    </footer>
+
+    <script>
+        // 生成星空
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const count = 150;
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 轮播数据
+        const slides = [
+            {
+                image: '费德勒.png',
+                category: '运动',
+                title: '网球',
+                desc: '网球是我坚持最久的运动之一。我特别喜欢费德勒——他优雅的球风和永不言弃的体育精神一直激励着我。在球场上挥洒汗水的感觉，是生活中最纯粹的乐趣之一。'
+            },
+            {
+                image: '崩铁.png',
+                category: '游戏',
+                title: '崩坏：星穹铁道',
+                desc: '《崩坏：星穹铁道》是我目前最爱的游戏。宏大的宇宙冒险故事、精美的角色设计和充满策略性的回合制战斗让我深深着迷。每一次跃迁都是一段新的旅程。'
+            },
+            {
+                image: '晒后假日.webp',
+                category: '电影',
+                title: '晒后假日',
+                desc: '我喜欢那些能触动内心的电影。《晒后假日》就是这样一部作品——细腻的情感、唯美的画面，让人在观影后久久回味。电影让我看到不同的世界和人生。'
+            },
+            {
+                image: '樱桃的滋味.jpg',
+                category: '电影',
+                title: '樱桃的滋味',
+                desc: '阿巴斯导演的《樱桃的滋味》让我对电影艺术有了新的认识。简洁而深刻的叙事，关于生命与死亡的哲学思考，这部电影像一首诗，值得反复品味。'
+            },
+            {
+                image: '指环王.webp',
+                category: '阅读',
+                title: '指环王',
+                desc: '奇幻文学是我的精神家园。《指环王》构建了一个完整而宏大的中土世界，托尔金用文字创造了历史、语言和文化。每次重读都能发现新的细节和感动。'
+            },
+            {
+                image: '波西杰克逊.webp',
+                category: '阅读',
+                title: '波西·杰克逊',
+                desc: '《波西·杰克逊》系列是我青少年时期的最爱。希腊神话与现代都市的巧妙结合，幽默风趣的叙述风格，以及关于友情与成长的主题，让我一读再读。'
+            }
+        ];
+
+        let currentSlide = 0;
+        let autoPlayTimer;
+
+        function initDots() {
+            const dotsContainer = document.getElementById('carouselDots');
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateSlide() {
+            const slide = slides[currentSlide];
+            const img = document.getElementById('carouselImg');
+            const category = document.getElementById('carouselCategory');
+            const title = document.getElementById('carouselTitle');
+            const desc = document.getElementById('carouselDesc');
+            const dots = document.querySelectorAll('.dot');
+
+            // 先淡出
+            img.style.opacity = '0';
+            
+            setTimeout(() => {
+                img.src = slide.image;
+                category.textContent = slide.category;
+                title.textContent = slide.title;
+                desc.textContent = slide.desc;
+                img.style.opacity = '1';
+            }, 200);
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide();
+            resetAutoPlay();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlide();
+            resetAutoPlay();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+            resetAutoPlay();
+        }
+
+        function resetAutoPlay() {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = setInterval(nextSlide, 5000);
+        }
+
+        initDots();
+        autoPlayTimer = setInterval(nextSlide, 5000);
+
+        // 图片过渡
+        document.getElementById('carouselImg').style.transition = 'opacity 0.3s';
+
+        // 滚动淡入
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // 音乐控制
+        let isPlaying = false;
+        const bgm = document.getElementById('bgm');
+        const musicBtn = document.getElementById('musicBtn');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgm.pause();
+                musicBtn.innerHTML = '<span>🎵</span> 播放音乐';
+                musicBtn.classList.remove('playing');
+            } else {
+                bgm.play().catch(e => {
+                    console.log('播放失败:', e);
+                });
+                musicBtn.innerHTML = '<span>⏸</span> 暂停音乐';
+                musicBtn.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(5, 8, 20, 0.95)';
+            } else {
+                nav.style.background = 'rgba(5, 8, 20, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
