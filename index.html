@@ -886,28 +886,19 @@
         function nextSlide() {
             currentSlide = (currentSlide + 1) % slides.length;
             updateSlide();
-            resetAutoPlay();
         }
 
         function prevSlide() {
             currentSlide = (currentSlide - 1 + slides.length) % slides.length;
             updateSlide();
-            resetAutoPlay();
         }
 
         function goToSlide(index) {
             currentSlide = index;
             updateSlide();
-            resetAutoPlay();
-        }
-
-        function resetAutoPlay() {
-            clearInterval(autoPlayTimer);
-            autoPlayTimer = setInterval(nextSlide, 5000);
         }
 
         initDots();
-        autoPlayTimer = setInterval(nextSlide, 5000);
 
         // ===== 滚动淡入 =====
         const observer = new IntersectionObserver((entries) => {
